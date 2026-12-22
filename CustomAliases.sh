@@ -51,7 +51,10 @@
 	alias mkdir="mkdir -pv"  # Creates parent directories if needed
 	alias hist="history"
 	alias jobs="jobs -l"
-	alias path="echo -e ${PATH//:/\\n}"
+	## alias path="echo -e ${PATH//:/\\n}"
+	# Fix SC2139
+	alias path='printf "%s\n" "${PATH//:/$'\''\n'\''}"'
+
 
 # Power commands
 	alias shutdown="sudo shutdown -P now"
@@ -70,7 +73,9 @@
 	alias lcr="ls -CAR --color=auto | more"  # Recursive subdirectories, by column
 
 # Time
-	alias now="date +"%T""
+	## alias now="date +"%T""
+	# Fix SC2140
+	alias now='date +"%T"'
 	alias nowtime=now
 	alias nowdate="date +\"%d-%m-%Y\""
 
