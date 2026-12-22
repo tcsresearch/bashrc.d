@@ -1,6 +1,9 @@
 #!/bin/env bash
 ### Taken From: https://gist.github.com/GhostofGoes/db5df3dcc8b8e1b58c04268c15592496
 
+# shellcheck source=/dev/null
+# shellcheck disable=SC2034
+
 ####################################################################################################
 # FUNCTION CONFIGURATION #                                                                         #
 ####################################################################################################
