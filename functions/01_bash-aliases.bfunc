@@ -1,6 +1,9 @@
 #!/bin/env bash
-# Last Updated: Fri, Oct 23, 2026
-#
+# Last Updated: Mon, Dec 21, 2026 (Shellcheck fixes only)
+
+# shellcheck source=/dev/null
+# shellcheck disable=SC2034
+
 ####################################################################################################
 # FUNCTION CONFIGURATION #                                                                         #
 ####################################################################################################
