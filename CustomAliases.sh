@@ -1,3 +1,5 @@
+#!/bin/env bash
+
 ##### Last Updated: Mon Dec 21, 2026 #####
 
 ## BEGIN Custom Aliases - Base ##
