@@ -7,34 +7,40 @@
 #################################################################
 
 load_file() {
-    # Define color codes
+# includes fixes from Google AI.
     local GREEN='\033[0;32m'
     local RED='\033[0;31m'
     local NC='\033[0m'
 
     # 1. Check if an argument was provided
     if [ -z "$1" ]; then
-        printf "${RED}[ NOT OK ]${NC} No file specified.\n"
+        printf '%b[ NOT OK ]%b No file specified.\n' "$RED" "$NC" >&2
         return 1
     fi
 
     # 2. Check if the file physically exists
     if [ ! -f "$1" ]; then
-        printf "${RED}[ NOT OK ]${NC} File does not exist: $1\n"
+        printf '%b[ NOT OK ]%b File does not exist: %s\n' "$RED" "$NC" "$1" >&2
         return 1
     fi
 
-    # 3. Try to load the file and capture any system errors
-    local ERR_MSG
-    ERR_MSG=$(source "$1" 2>&1)
+    # 3. Source in the current shell while capturing stderr
+    local ERR_FILE
+    ERR_FILE=$(mktemp)
 
-    if [ $? -eq 0 ]; then
-        printf "$1: ${GREEN}[ OK ]${NC}\n"
+    # shellcheck source=/dev/null
+    if source "$1" 2>"$ERR_FILE"; then
+        rm -f "$ERR_FILE"
+        printf '%s: %b[ OK ]%b\n' "$1" "$GREEN" "$NC"
     else
-        printf "$1: ${RED}[ NOT OK ]${NC} System error: %s\n" "$ERR_MSG"
+        local ERR_MSG
+        ERR_MSG=$(<"$ERR_FILE")
+        rm -f "$ERR_FILE"
+        printf '%s: %b[ NOT OK ]%b System error: %s\n' "$1" "$RED" "$NC" "$ERR_MSG" >&2
         return 1
     fi
 }
+
 
 function FileLoaderUtility() {
   load_file "$@"
