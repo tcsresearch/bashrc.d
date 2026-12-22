@@ -1,13 +1,23 @@
+##### Last Updated: Mon Dec 21, 2026 #####
+
 ## BEGIN Custom Aliases - Base ##
 	alias ll="ls -hl --color=auto"
 	alias rm="rm -i"
 	alias mv="mv -v"
 	alias cp="cp -v"
 
+# Diff / df updates
+	newdiff='diff -y --suppress-common-lines'
+	alias newdf='df -hl'
+	
 # DOS-Like commands
 	alias md="mkdir"
 	alias rd="rmdir"
-
+	alias del='rm -i'
+	alias move='mv -v'
+	alias copy='cp -v'
+	alias xcopy='cp -Rv'
+	
 # Systemctl Aliases
 	alias sc='systemctl'
 	alias scs='systemctl status'
