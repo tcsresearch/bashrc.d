@@ -1,4 +1,9 @@
+#!/bin/env bash
+
 # Functions file - based on BRCD-Loader v6
+
+# shellcheck source=/dev/null
+# shellcheck disable=SC2034
 
 ### NOTE: As of BRCD-Loader v5, PS1ConfigTool is now a separate program to be called by BRCD-Loader via AdvPreLoader.sh.
 
