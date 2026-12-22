@@ -28,7 +28,10 @@ alias root="sudo su"
 alias mkdir="mkdir -pv"  # Creates parent directories if needed
 alias hist="history"
 alias jobs="jobs -l"
-alias path="echo -e ${PATH//:/\\n}"
+## alias path="echo -e ${PATH//:/\\n}"
+# Fix SC2139
+alias path="echo -e \${PATH//:/\\n}"
+
 
 # Power commands
 alias shutdown="sudo shutdown -P now"
